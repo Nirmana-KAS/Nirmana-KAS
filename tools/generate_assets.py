@@ -109,7 +109,7 @@ def hero():
              f'<text x="{tx+50}" y="{y0}" class="m t type" font-size="{fs}">{cmd}</text>')
     rows = [("degree", "BSc (Hons) Computer Science · NSBM · Second Upper"),
             ("focus", "agentic-ai · ml · full-stack · erp · devsecops"),
-            ("langs", "python · typescript · dart · c# · php · c++ · java"),
+            ("langs", "python · typescript · dart · c# · java · php · sql"),
             ("status", "open to work · freelance · remote-ready")]
     for i, (k, v) in enumerate(rows):
         y = y0 + 25 * (i + 1)
@@ -244,11 +244,11 @@ def about():
             ("Role", "Full Stack Developer · AI/ML Engineer · Freelancer"),
             ("Degree", "BSc (Hons) Computer Science — NSBM Green University"),
             ("Class", "Second Class Upper Division"),
-            ("Languages", "Python · TypeScript · JavaScript · Dart · C# · PHP · C++ · C · Java"),
-            ("Frameworks", "React · Next.js · Node · Django · FastAPI · .NET · Flutter"),
-            ("AI / ML", "LLM agents · RAG · PyTorch · TensorFlow · OpenCV · scikit-learn"),
-            ("ERP", "Odoo — custom modules, integrations, business automation"),
-            ("DevSecOps", "Docker · GitHub Actions · Linux · Nginx · OWASP · pentesting"),
+            ("Languages", "Python · TypeScript · JavaScript · Dart · C# · Java · PHP · SQL"),
+            ("Frameworks", "Next.js · React · Flutter · FastAPI · ASP.NET Core · Flask"),
+            ("AI / ML", "TensorFlow · EfficientNet · Grad-CAM · CV · LLM agents"),
+            ("ERP", "Odoo 19 — data migration, BOM routing, 10+ ERP tools"),
+            ("DevSecOps", "Docker · Vercel · AWS S3 · Supabase RLS · passkeys · 2FA"),
             ("Location", "Sri Lanka (UTC+05:30)"),
             ("Uptime", "always learning")]
     for i, (k, v) in enumerate(rows):
@@ -325,32 +325,32 @@ def architecture():
         d = f"M{l4[(i+1) % 5]} 412V386H{x3}V260H430V175"
         b.append(packet(d, VIOLET, 5.2 + i * .3, i * 1.1))
     # boxes
-    b.append(box(140, 70, 170, 54, "Web Apps", "React · Next.js · TS", CYAN, delay=.1))
+    b.append(box(140, 70, 170, 54, "Web Apps", "Next.js · React · TS", CYAN, delay=.1))
     b.append(box(345, 70, 170, 54, "Mobile Apps", "Flutter · Dart", CYAN, delay=.15))
-    b.append(box(550, 70, 170, 54, "ERP Portal", "Odoo · OWL · XML", CYAN, delay=.2))
-    b.append(box(140, 175, 170, 54, "WAF · Rate Limit", "Nginx · TLS 1.3", AMBER, delay=.3))
-    b.append(box(345, 175, 170, 54, "API Gateway", "REST · GraphQL · WS", AMBER, delay=.35))
-    b.append(box(550, 175, 170, 54, "Identity & Access", "OAuth2 · JWT · RBAC", AMBER, delay=.4))
-    svcs = [("API Services", "Django · .NET", BLUE, False), ("Agent Runtime", "LLM · RAG · tools", VIOLET, True),
-            ("ERP Modules", "Odoo · Python", PINK, False), ("ML Inference", "PyTorch · OpenCV", GREEN, False)]
+    b.append(box(550, 70, 170, 54, "ERP Portal", "Odoo 19 · OWL", CYAN, delay=.2))
+    b.append(box(140, 175, 170, 54, "Abuse Protection", "rate limit · lockout", AMBER, delay=.3))
+    b.append(box(345, 175, 170, 54, "API Layer", "REST · Next.js routes", AMBER, delay=.35))
+    b.append(box(550, 175, 170, 54, "Identity & Access", "passkey · 2FA · JWT", AMBER, delay=.4))
+    svcs = [("API Services", "FastAPI · ASP.NET", BLUE, False), ("Agent Runtime", "LLM · RAG · tools", VIOLET, True),
+            ("ERP Modules", "Odoo · Python", PINK, False), ("ML Inference", "TF · Grad-CAM", GREEN, False)]
     for i, (t, s, c, hl) in enumerate(svcs):
         b.append(box(140 + i * 147, 290, 137, 62, t, s, c, hl, delay=.5 + i * .05))
-    dbs = [("PostgreSQL", "primary"), ("MySQL", "relational"), ("Redis", "cache · queue"), ("Vector DB", "embeddings"), ("Firebase", "realtime")]
+    dbs = [("PostgreSQL", "Supabase · RLS"), ("MongoDB", "Atlas"), ("SQL Server", "T-SQL"), ("Firebase", "realtime"), ("AWS S3", "objects")]
     for i, (t, s) in enumerate(dbs):
         b.append(box(140 + i * 119, 412, 104, 50, t, s, GREEN, delay=.7 + i * .05))
     # legend
     b.append(f'<g class="m mu" font-size="11"><circle cx="150" cy="494" r="3.5" fill="{CYAN}"/><text x="160" y="498">request</text>'
              f'<circle cx="230" cy="494" r="3.5" fill="{VIOLET}"/><text x="240" y="498">response / event</text>'
-             f'<text x="720" y="498" text-anchor="end" fill="{DIM}">encrypted in transit · least privilege · audited</text></g>')
+             f'<text x="720" y="498" text-anchor="end" fill="{DIM}">encrypted in transit · row-level security · audited</text></g>')
 
     # ops panel
     px, py, pw, ph = 760, 60, 216, 460
     b.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="{PANEL2}" stroke="{BORDER}"/>'
              f'<text x="{px+16}" y="{py+26}" class="m" font-size="11" fill="{CYAN}" letter-spacing="2">PLATFORM / OPS</text>'
              f'<line x1="{px+16}" y1="{py+38}" x2="{px+pw-16}" y2="{py+38}" stroke="{BORDER}"/>')
-    ops = [("GitHub Actions", "CI/CD pipelines"), ("Docker", "containerisation"), ("Kubernetes", "orchestration"),
-           ("Terraform", "infrastructure as code"), ("Prometheus", "metrics · alerting"), ("Grafana", "dashboards"),
-           ("Linux · Nginx", "runtime · reverse proxy"), ("Vercel · Cloud", "edge deploys")]
+    ops = [("GitHub Actions", "CI/CD workflows"), ("Docker", "containerised services"), ("Vercel", "190+ production deploys"),
+           ("AWS S3 · Cloudinary", "object + media storage"), ("Turborepo · pnpm", "monorepo builds"), ("Playwright · Vitest", "e2e + unit tests"),
+           ("Prisma · Supabase", "schema + migrations"), ("Security Monitor", "audit logs · alerts")]
     for i, (t, s) in enumerate(ops):
         y = py + 66 + i * 48
         b.append(f'<g style="animation:fadeIn .3s {0.4+i*0.1:.2f}s both">'
@@ -440,9 +440,9 @@ def pipeline():
     W, H = 1000, 300
     css = []
     b = [defs_common(), window(W, H, "", tabs=[".github/workflows/ci-cd.yml"], right="on: push · branch: main")]
-    stages = [("Commit", "git push · PR"), ("Build", "pip · npm · .NET"), ("Test", "pytest · jest"),
-              ("Scan", "CodeQL · Trivy"), ("Package", "Docker · GHCR"), ("Deploy", "K8s · Helm"),
-              ("Observe", "Grafana · alerts")]
+    stages = [("Commit", "git push · PR"), ("Build", "pnpm · turbo"), ("Test", "Playwright · Vitest"),
+              ("Scan", "lint · audit"), ("Package", "Docker · PyInstaller"), ("Deploy", "Vercel · S3"),
+              ("Observe", "monitor · alerts")]
     D = 12.0
     n = len(stages)
     xs = [88 + i * (W - 176) / (n - 1) for i in range(n)]
@@ -480,7 +480,7 @@ def pipeline():
         b.append(f'<text x="{x}" y="{cy+52}" text-anchor="middle" class="s t" font-size="14" font-weight="700">{t}</text>'
                  f'<text x="{x}" y="{cy+70}" text-anchor="middle" class="m mu" font-size="10.5">{esc(s)}</text>')
     b.append(f'<line x1="24" y1="{H-46}" x2="{W-24}" y2="{H-46}" stroke="{BORDER}" stroke-dasharray="2 4"/>'
-             f'<text x="{W/2}" y="{H-20}" text-anchor="middle" class="m mu" font-size="11.5">trunk-based dev <tspan fill="{DIM}">·</tspan> infrastructure as code '
+             f'<text x="{W/2}" y="{H-20}" text-anchor="middle" class="m mu" font-size="11.5">monorepo builds <tspan fill="{DIM}">·</tspan> preview deploys per PR '
              f'<tspan fill="{DIM}">·</tspan> shift-left security <tspan fill="{DIM}">·</tspan> zero-downtime releases <tspan fill="{DIM}">·</tspan> instant rollback</text>')
     return svg(W, H, "\n".join(b), "".join(css), "CI/CD pipeline: commit, build, test, security scan, package, deploy, observe")
 
@@ -505,7 +505,7 @@ def security():
             ("12:04:19", "ALLOW", "tls", "1.3 handshake · hsts"), ("12:04:22", "SCAN", "deps", "0 critical CVEs"),
             ("12:04:25", "BLOCK", "ssrf", "url → 169.254.x.x"), ("12:04:27", "ALLOW", "mfa", "totp challenge passed"),
             ("12:04:30", "PATCH", "image", "base → digest pinned"), ("12:04:33", "BLOCK", "idor", "GET /orders/1042"),
-            ("12:04:36", "SCAN", "sast", "codeql · 0 high"), ("12:04:38", "ALERT", "anom", "geo-velocity flagged")]
+            ("12:04:36", "SCAN", "deps", "npm audit · 0 high"), ("12:04:38", "ALERT", "anom", "geo-velocity flagged")]
     step = 24
     blockH = len(logs) * step
     g = [f'<g clip-path="url(#lc)"><g>']
@@ -549,10 +549,10 @@ def security():
              f'<text x="{qx+16}" y="{qy+25}" class="m" font-size="11" fill="{CYAN}" letter-spacing="2">SECURITY CONTROLS</text>'
              f'<text x="{qx+qw-16}" y="{qy+25}" text-anchor="end" class="m di" font-size="11">7 / 7 enforced</text>'
              f'<line x1="{qx+16}" y1="{qy+36}" x2="{qx+qw-16}" y2="{qy+36}" stroke="{BORDER}"/>')
-    ctrls = [("OWASP Top 10", "injection · xss · ssrf · idor"), ("Identity & Access", "OAuth2 · JWT · RBAC · MFA"),
-             ("Transport Security", "TLS 1.3 · HSTS · CSP headers"), ("Secrets Management", "vaults · rotation · least privilege"),
-             ("Supply Chain", "SAST · SCA · container scanning"), ("Offensive Testing", "Kali · Burp Suite · nmap · ZAP"),
-             ("Detect & Respond", "logging · alerting · IR playbooks")]
+    ctrls = [("Identity & Access", "passkeys · email OTP · TOTP 2FA · RBAC"), ("Credential Storage", "Argon2id · salted SHA-256"),
+             ("Transport & Headers", "TLS · HSTS · strict CSP"), ("Data Protection", "Postgres row-level security"),
+             ("Abuse Prevention", "lockouts · IP blocks · rate limits"), ("OWASP Top 10", "injection · xss · ssrf · idor"),
+             ("Detect & Respond", "security monitor · audit log")]
     for i, (t, s) in enumerate(ctrls):
         y = qy + 60 + i * 38
         b.append(f'<g style="animation:fadeUp .35s ease-out {0.4+i*0.15:.2f}s both">'
@@ -578,13 +578,43 @@ def footer():
          f'<text x="{W}" y="70" text-anchor="end" class="m di" font-size="12">© 2026 Shehan Nirmana</text>']
     return svg(W, H, "\n".join(b), css, "Footer")
 
+# =====================================================================
+# 9. IMPACT STATS
+# =====================================================================
+def impact():
+    W, H = 1000, 250
+    b = [defs_common(), window(W, H, "impact.json — by the numbers", right="updated 2026-12")]
+    stats = [("39", "repositories", "public + private", CYAN), ("15+", "shipped products", "web · mobile · pc", VIOLET),
+             ("190+", "production deploys", "Vercel · CI/CD", GREEN), ("10+", "ERP data tools", "Odoo 19 · ORAVA", AMBER),
+             ("98K", "records per run", "streamed processing", BLUE), ("3", "UI languages", "EN · SI · TA", PINK)]
+    tw, th, gx = 150, 160, 12
+    x0 = (W - (6 * tw + 5 * gx)) / 2
+    for i, (n, l, s_, col) in enumerate(stats):
+        x, y = x0 + i * (tw + gx), 62
+        b.append(f'<g style="animation:fadeUp .5s ease-out {0.15+i*0.12:.2f}s both">'
+                 f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>'
+                 f'<rect x="{x}" y="{y}" width="{tw}" height="3" rx="1.5" fill="{col}"/>'
+                 f'<text x="{x+16}" y="{y+62}" class="s" font-size="40" font-weight="800" fill="{col}" letter-spacing="-1">{n}</text>'
+                 f'<text x="{x+16}" y="{y+92}" class="s t" font-size="14" font-weight="700">{l}</text>'
+                 f'<text x="{x+16}" y="{y+111}" class="m mu" font-size="10.5">{esc(s_)}</text>')
+        for k in range(8):
+            bh = [6, 10, 8, 14, 11, 18, 15, 22][k]
+            bx, by = x + 16 + k * 15, y + th - 14
+            vs = [bh, bh*0.5, bh*1.0, bh*0.7, bh]
+            d = f"{2.2+k*0.15:.2f}s"; bg = f"-{i*0.4+k*0.2:.1f}s"
+            b.append(f'<rect x="{bx}" y="{by-bh}" width="9" height="{bh}" rx="2" fill="{col}" opacity="{0.25+0.08*k:.2f}">'
+                     f'<animate attributeName="height" values="{";".join(f"{v:.0f}" for v in vs)}" dur="{d}" begin="{bg}" repeatCount="indefinite"/>'
+                     f'<animate attributeName="y" values="{";".join(f"{by-round(v):.0f}" for v in vs)}" dur="{d}" begin="{bg}" repeatCount="indefinite"/></rect>')
+        b.append('</g>')
+    return svg(W, H, "\n".join(b), "", "Impact: 39 repositories, 15+ shipped products, 190+ production deploys, 10+ ERP tools, 98K records per run, 3 UI languages")
+
 files = {
     "hero.svg": hero(), "about.svg": about(), "architecture.svg": architecture(),
-    "agents.svg": agents(), "pipeline.svg": pipeline(), "security.svg": security(), "footer.svg": footer(),
+    "agents.svg": agents(), "pipeline.svg": pipeline(), "security.svg": security(), "footer.svg": footer(), "impact.svg": impact(),
 }
-heads = [("01", "Profile", "neofetch"), ("02", "What I Build", "architecture"), ("03", "Agentic AI", "orchestrator.py"),
-         ("04", "Tech Stack", "package.json"), ("05", "DevOps & Delivery", "ci-cd.yml"), ("06", "Security", "SECURITY.md"),
-         ("07", "GitHub Analytics", "metrics"), ("08", "Contact", "connect.sh")]
+heads = [("01", "Profile", "neofetch"), ("02", "Featured Work", "projects/"), ("03", "What I Build", "architecture"),
+         ("04", "Agentic AI", "orchestrator.py"), ("05", "Tech Stack", "package.json"), ("06", "DevOps & Delivery", "ci-cd.yml"),
+         ("07", "Security", "SECURITY.md"), ("08", "GitHub Analytics", "metrics"), ("09", "Contact", "connect.sh")]
 for n, t, tag in heads:
     files[f"h{n}.svg"] = header(n, t, tag)
 for name, content in files.items():
