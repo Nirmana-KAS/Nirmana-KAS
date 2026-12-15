@@ -608,11 +608,225 @@ def impact():
         b.append('</g>')
     return svg(W, H, "\n".join(b), "", "Impact: 39 repositories, 15+ shipped products, 190+ production deploys, 10+ ERP tools, 98K records per run, 3 UI languages")
 
+# =====================================================================
+# 10. TECH STACK (uniform tiles with brand logos)
+# =====================================================================
+import json as _json
+ICONS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons.json")))
+
+def _lum(hx):
+    r, g, b_ = (int(hx[i:i+2], 16) / 255 for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b_
+
+def stack():
+    M = lambda txt, col: ("mono", txt, col)
+    rows = [
+        ("LANGUAGES", [("python", "Python"), ("typescript", "TypeScript"), ("javascript", "JavaScript"), ("dart", "Dart"),
+                       (M("C#", "#a179dc"), "C#"), ("openjdk", "Java"), ("php", "PHP"), ("postgresql", "SQL"), ("cplusplus", "C++"),
+                       ("c", "C"), ("html5", "HTML"), ("css", "CSS"), ("gnubash", "Bash"), (M("PS", "#5391FE"), "PowerShell")]),
+        ("FRONTEND", [("nextdotjs", "Next.js"), ("react", "React"), ("vite", "Vite"), ("tailwindcss", "Tailwind"), ("threedotjs", "Three.js"),
+                      ("greensock", "GSAP"), ("d3", "D3.js"), ("bootstrap", "Bootstrap"), ("figma", "Figma")]),
+        ("MOBILE", [("flutter", "Flutter"), ("android", "Android"), ("androidstudio", "A. Studio"), ("firebase", "Firebase"), ("googlemaps", "Maps API")]),
+        ("BACKEND", [("fastapi", "FastAPI"), ("dotnet", "ASP.NET"), ("flask", "Flask"), ("nodedotjs", "Node.js"), ("fastify", "Fastify"), ("django", "Django")]),
+        ("DATA", [("postgresql", "Postgres"), ("supabase", "Supabase"), ("mongodb", "MongoDB"), (M("SQL", "#CC2927"), "SQL Server"),
+                  ("mysql", "MySQL"), ("prisma", "Prisma"), ("sanity", "Sanity"), ("sqlite", "SQLite")]),
+        ("AI / ML", [("tensorflow", "TensorFlow"), (M("EN", "#FF6F00"), "EfficientNet"), (M("CAM", "#f85149"), "Grad-CAM"),
+                     ("numpy", "NumPy"), ("pandas", "pandas"), ("claude", "LLM Agents")]),
+        ("ERP / DESKTOP", [("odoo", "Odoo 19"), ("qt", "PyQt5"), (M("Tk", "#3776AB"), "Tkinter"), (M("XL", "#3fb950"), "openpyxl"),
+                           (M("PyI", "#f0b429"), "PyInstaller"), ("dotnet", "WinForms")]),
+        ("DEVOPS / CLOUD", [("docker", "Docker"), ("githubactions", "Actions"), ("vercel", "Vercel"), (M("AWS", "#FF9900"), "AWS S3"),
+                            ("turborepo", "Turborepo"), ("pnpm", "pnpm"), ("cloudinary", "Cloudinary"), ("resend", "Resend"), ("stripe", "Stripe"), ("linux", "Linux")]),
+        ("TEST / SECURITY", [(M("PW", "#2EAD33"), "Playwright"), ("vitest", "Vitest"), ("kalilinux", "Kali"), ("webauthn", "Passkeys"),
+                             ("jsonwebtokens", "JWT"), ("letsencrypt", "TLS"), ("owasp", "OWASP")]),
+        ("TOOLS", [("git", "Git"), ("github", "GitHub"), (M("VS", "#007ACC"), "VS Code"), (M("VS", "#a179dc"), "Visual Studio"),
+                   ("claude", "Claude Code"), ("githubcopilot", "Copilot"), ("blender", "Blender")]),
+    ]
+    TW, TH, G, PER = 64, 66, 9, 10
+    X0, LBL = 200, 30
+    lines = []
+    for label, items in rows:
+        for k in range(0, len(items), PER):
+            lines.append((label if k == 0 else "", items[k:k+PER]))
+    pitch = TH + 12
+    W, H = 1000, 70 + len(lines) * pitch + 12
+    b = [defs_common(), window(W, H, "package.json — tech stack", right=f"{sum(len(i) for _, i in rows)} technologies")]
+    n = 0
+    for r, (label, items) in enumerate(lines):
+        y = 60 + r * pitch
+        if label:
+            if r:
+                b.append(f'<line x1="{LBL}" y1="{y-6}" x2="{W-24}" y2="{y-6}" stroke="{BORDER}" stroke-opacity=".5" stroke-dasharray="2 4"/>')
+            b.append(f'<text x="{LBL}" y="{y+30}" class="m" font-size="11" fill="{CYAN}" letter-spacing="2" font-weight="700">{esc(label)}</text>'
+                     f'<rect x="{LBL}" y="{y+38}" width="22" height="2" rx="1" fill="url(#brand)"/>')
+        for c, (ic, name) in enumerate(items):
+            x = X0 + c * (TW + G)
+            if isinstance(ic, tuple):
+                col = ic[2]
+                glyph = (f'<text x="{x+TW/2}" y="{y+33}" text-anchor="middle" class="s" font-size="{17 if len(ic[1])<3 else 14}" '
+                         f'font-weight="800" fill="{col}">{esc(ic[1])}</text>')
+            else:
+                d = ICONS[ic]
+                hx = d["h"]; L = _lum(hx)
+                if L < 0.06: col = TEXT
+                elif L < 0.4:
+                    k = 0.45
+                    col = "#" + "".join(f"{int(int(hx[i:i+2],16)+(255-int(hx[i:i+2],16))*k):02x}" for i in (0, 2, 4))
+                else: col = "#" + hx
+                sc = 26 / 24
+                glyph = f'<path transform="translate({x+TW/2-13} {y+10}) scale({sc:.4f})" d="{d["p"]}" fill="{col}"/>'
+            delay = 0.1 + n * 0.025
+            b.append(f'<g style="animation:fadeUp .45s ease-out {delay:.2f}s both">'
+                     f'<rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="11" fill="{PANEL}" stroke="{BORDER}"/>'
+                     f'<rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="11" fill="none" stroke="{col}" stroke-opacity="0">'
+                     f'<animate attributeName="stroke-opacity" values="0;0;.9;0;0" keyTimes="0;.45;.5;.6;1" dur="9s" begin="-{(n*0.73)%9:.2f}s" repeatCount="indefinite"/></rect>'
+                     f'{glyph}'
+                     f'<text x="{x+TW/2}" y="{y+TH-10}" text-anchor="middle" class="m mu" font-size="{9.5 if len(name)<=10 else 8.5}">{esc(name)}</text></g>')
+            n += 1
+    # vertical scan line
+    b.append(f'<defs><linearGradient id="vs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}" stop-opacity="0"/>'
+             f'<stop offset="1" stop-color="{CYAN}" stop-opacity=".07"/></linearGradient></defs>'
+             f'<rect y="40" width="80" height="{H-52}" fill="url(#vs)"><animate attributeName="x" values="{X0-80};{X0+10*(TW+G)-80}" dur="7s" repeatCount="indefinite"/></rect>')
+    return svg(W, H, "\n".join(b), "", "Tech stack: " + ", ".join(nm for _, it in rows for _, nm in it))
+
+# =====================================================================
+# 11. IDE WORKSPACE
+# =====================================================================
+import re as _re
+KW = {"from", "import", "def", "return", "await", "async", "for", "in", "if", "class", "with", "as"}
+def _hl(line):
+    out = []
+    for tok in _re.findall(r'"""[^"]*"""|"[^"]*"|#.*|@\w+|\w+|\s+|.', line):
+        if tok.startswith('"'): c = "#a5d6ff" if tok.startswith('"""') else "#7ee787"
+        elif tok.startswith("#"): c = DIM
+        elif tok.startswith("@"): c = AMBER
+        elif tok in KW: c = "#ff7b72"
+        elif tok in ("str", "dict", "list", "int"): c = "#ffa657"
+        elif _re.match(r"^[A-Z]\w*$", tok): c = "#ffa657"
+        elif _re.match(r"^\d+$", tok): c = "#79c0ff"
+        else: c = None
+        t = esc(tok)
+        out.append(f'<tspan fill="{c}">{t}</tspan>' if c else t)
+    return "".join(out)
+
+def workspace():
+    W, H = 1000, 540
+    css = []
+    b = [defs_common(), window(W, H, "", tabs=["agent_runtime.py", "page.tsx", "docker-compose.yml"], right="nirmana-kas — workspace")]
+    # activity bar
+    b.append(f'<rect x="1" y="38" width="44" height="{H-66}" fill="{PANEL2}"/><line x1="45.5" y1="38" x2="45.5" y2="{H-28}" stroke="{BORDER}"/>')
+    for i, gl in enumerate(["▤", "⌕", "⑂", "▶", "◫"]):
+        col = TEXT if i == 0 else DIM
+        b.append(f'<text x="23" y="{72+i*40}" text-anchor="middle" class="s" font-size="17" fill="{col}">{gl}</text>')
+    b.append(f'<rect x="1" y="56" width="2" height="24" fill="{CYAN}"/>')
+    # explorer
+    ex = 46
+    b.append(f'<rect x="{ex}" y="38" width="196" height="{H-66}" fill="{PANEL}" fill-opacity=".6"/><line x1="{ex+196.5}" y1="38" x2="{ex+196.5}" y2="{H-28}" stroke="{BORDER}"/>'
+             f'<text x="{ex+14}" y="60" class="m mu" font-size="10.5" letter-spacing="1.5">EXPLORER</text>')
+    tree = [(0, "▾ nirmana-kas", None), (1, "▾ apps", None), (2, "web", "Next.js"), (2, "mobile", "Flutter"),
+            (1, "▾ services", None), (2, "api", "FastAPI"), (2, "agents", "Python"), (3, "agent_runtime.py", "py"), (3, "tools.py", "py"),
+            (2, "ml-grading", "TF"), (1, "▾ erp", None), (2, "odoo_addons", "Odoo"), (1, "▸ infra", None),
+            (1, "docker-compose.yml", "yml"), (1, "turbo.json", "json"), (1, "README.md", "md")]
+    dotc = {"Next.js": TEXT, "Flutter": BLUE, "FastAPI": GREEN, "Python": AMBER, "py": AMBER, "TF": "#FF6F00", "Odoo": PINK,
+            "yml": RED, "json": AMBER, "md": BLUE}
+    for i, (lv, name, kind) in enumerate(tree):
+        y = 84 + i * 22
+        x = ex + 14 + lv * 13
+        if name == "agent_runtime.py":
+            b.append(f'<rect x="{ex+1}" y="{y-15}" width="194" height="21" fill="{VIOLET}" fill-opacity=".16"/><rect x="{ex+1}" y="{y-15}" width="2" height="21" fill="{VIOLET}"/>')
+        if kind:
+            b.append(f'<circle cx="{x+3}" cy="{y-4}" r="3.2" fill="{dotc.get(kind, MUTED)}"/>')
+            x += 12
+        col = TEXT if (kind is None or name == "agent_runtime.py") else "#c9d1d9"
+        b.append(f'<text x="{x}" y="{y}" class="m" font-size="12" fill="{col}">{esc(name)}</text>')
+        if kind and kind not in ("py", "yml", "json", "md"):
+            b.append(f'<text x="{ex+186}" y="{y}" text-anchor="end" class="m di" font-size="9.5">{kind}</text>')
+    # editor
+    ed = ex + 197
+    b.append(f'<text x="{ed+16}" y="58" class="m di" font-size="11">services › agents › <tspan fill="{MUTED}">agent_runtime.py</tspan> › <tspan fill="{AMBER}">run</tspan></text>')
+    code = [
+        'from agents import Agent, tool',
+        'from rag import Retriever',
+        'from erp import odoo',
+        '',
+        '@tool',
+        'def query_erp(sku: str) -> dict:',
+        '    """Look up a product template in Odoo 19."""',
+        '    return odoo.search_read("product.template", sku=sku)',
+        '',
+        'agent = Agent(',
+        '    model="claude",',
+        '    tools=[query_erp, Retriever(k=12)],',
+        '    guardrails=["pii", "policy"],',
+        ')',
+        '',
+        'result = await agent.run("Decode SSKU F00EMFTB → build BOM")',
+    ]
+    D = 18.0
+    t = 0.5
+    lh = 17.5
+    for i, line in enumerate(code):
+        y = 80 + i * lh
+        b.append(f'<text x="{ed+34}" y="{y}" text-anchor="end" class="m di" font-size="11.5">{i+1}</text>')
+        if not line:
+            continue
+        n = len(line)
+        dur = max(0.12, n * 0.018)
+        s0, s1 = t / D * 100, (t + dur) / D * 100
+        css.append(f"@keyframes cl{i}{{0%{{clip-path:inset(0 100% 0 0)}}{s0:.2f}%{{clip-path:inset(0 100% 0 0);animation-timing-function:steps({n},end)}}"
+                   f"{s1:.2f}%{{clip-path:inset(0 0 0 0)}}94%{{clip-path:inset(0 0 0 0);opacity:1}}97%{{opacity:0}}100%{{opacity:0;clip-path:inset(0 100% 0 0)}}}}")
+        b.append(f'<text x="{ed+48}" y="{y}" class="m" font-size="12.5" fill="#c9d1d9" xml:space="preserve" style="animation:cl{i} {D}s linear infinite">{_hl(line)}</text>')
+        t += dur + 0.08
+    code_end = t
+    # active line highlight + caret on last line
+    ly = 80 + (len(code) - 1) * lh
+    b.append(f'<rect x="{ed+1}" y="{ly-14}" width="{W-ed-90}" height="19" fill="#fff" fill-opacity=".03"/>')
+    # minimap
+    mx = W - 70
+    b.append(f'<line x1="{mx-8.5}" y1="64" x2="{mx-8.5}" y2="350" stroke="{BORDER}" stroke-opacity=".5"/>')
+    for i, line in enumerate(code):
+        if line:
+            ind = len(line) - len(line.lstrip())
+            b.append(f'<rect x="{mx + ind*0.8}" y="{70+i*5}" width="{min(52, len(line.strip())*0.85):.1f}" height="2.5" rx="1" fill="{MUTED}" opacity=".45"/>')
+    b.append(f'<rect x="{mx-4}" y="66" width="62" height="86" fill="#fff" fill-opacity=".05"/>')
+    # terminal panel
+    ty = 368
+    b.append(f'<line x1="{ed}" y1="{ty-.5}" x2="{W-1}" y2="{ty-.5}" stroke="{BORDER}"/>'
+             f'<rect x="{ed}" y="{ty}" width="{W-ed-1}" height="{H-28-ty}" fill="{PANEL2}" fill-opacity=".85"/>'
+             f'<text x="{ed+16}" y="{ty+20}" class="m" font-size="11" fill="{TEXT}" letter-spacing="1">TERMINAL</text>'
+             f'<rect x="{ed+16}" y="{ty+25}" width="62" height="1.5" fill="{CYAN}"/>'
+             f'<text x="{ed+100}" y="{ty+20}" class="m di" font-size="11" letter-spacing="1">PROBLEMS   OUTPUT   PORTS</text>'
+             f'<text x="{W-18}" y="{ty+20}" text-anchor="end" class="m di" font-size="11">zsh · services/agents</text>')
+    term = [(f'<tspan fill="{GREEN}">❯</tspan> pnpm turbo run test lint --filter=...[HEAD]', 0.0),
+            (f'<tspan fill="{GREEN}">✓</tspan> agents:test   <tspan fill="{MUTED}">24 passed</tspan>   <tspan fill="{DIM}">1.8s</tspan>    '
+             f'<tspan fill="{GREEN}">✓</tspan> api:test   <tspan fill="{MUTED}">41 passed</tspan>   <tspan fill="{DIM}">2.3s</tspan>', 1.6),
+            (f'<tspan fill="{GREEN}">✓</tspan> web:e2e   <tspan fill="{MUTED}">13 screens · playwright</tspan>    '
+             f'<tspan fill="{GREEN}">✓</tspan> lint   <tspan fill="{MUTED}">0 problems</tspan>   <tspan fill="{CYAN}">FULL TURBO</tspan>', 2.4),
+            (f'<tspan fill="{GREEN}">❯</tspan> docker compose up -d   <tspan fill="{GREEN}">✔</tspan> <tspan fill="{MUTED}">5/5 services healthy</tspan>   '
+             f'<tspan fill="{GREEN}">❯</tspan> vercel deploy --prod   <tspan fill="{GREEN}">✔ live</tspan>', 3.4)]
+    for i, (txt, dt) in enumerate(term):
+        tt = code_end + 0.4 + dt
+        p0 = tt / D * 100
+        css.append(f"@keyframes tl{i}{{0%{{opacity:0}}{p0:.2f}%{{opacity:0}}{p0+1.5:.2f}%{{opacity:1}}94%{{opacity:1}}97%{{opacity:0}}100%{{opacity:0}}}}")
+        b.append(f'<text x="{ed+16}" y="{ty+50+i*22}" class="m t" font-size="12" xml:space="preserve" style="animation:tl{i} {D}s linear infinite">{txt}</text>')
+    # progress bar while tests run
+    p0, p1 = (code_end + 0.5) / D * 100, (code_end + 2.4) / D * 100
+    css.append(f"@keyframes pb{{0%{{transform:scaleX(0);opacity:0}}{p0:.2f}%{{transform:scaleX(0);opacity:1}}{p1:.2f}%{{transform:scaleX(1);opacity:1}}94%{{transform:scaleX(1);opacity:1}}97%{{opacity:0}}100%{{opacity:0}}}}")
+    b.append(f'<rect x="{ed}" y="{ty}" width="{W-ed-1}" height="2" fill="url(#brand)" style="transform-origin:{ed}px 0;animation:pb {D}s linear infinite"/>')
+    # status bar
+    sy = H - 28
+    b.append(f'<path d="M1 {sy}H{W-1}V{H-13}A12 12 0 0 1 {W-13} {H-1}H13A12 12 0 0 1 1 {H-13}Z" fill="{PANEL}"/>'
+             f'<line x1="1" y1="{sy-.5}" x2="{W-1}" y2="{sy-.5}" stroke="{BORDER}"/>'
+             f'<path d="M1 {sy}H196V{H-1}H13A12 12 0 0 1 1 {H-13}Z" fill="{VIOLET}" fill-opacity=".9"/>'
+             f'<text x="14" y="{sy+18}" class="m" font-size="12" fill="#0d1117" font-weight="700">⎇ feat/agent-runtime</text>'
+             f'<text x="214" y="{sy+18}" class="m mu" font-size="12" xml:space="preserve">⟳ 0↓ 1↑   <tspan fill="{GREEN}">✓</tspan> 78 tests passing</text>'
+             f'<text x="{W-16}" y="{sy+18}" text-anchor="end" class="m mu" font-size="12" xml:space="preserve">Ln 16, Col 58   UTF-8   Python 3.12 (.venv)</text>')
+    return svg(W, H, "\n".join(b), "".join(css), "IDE workspace: monorepo explorer, agent runtime code being written, and a terminal running tests and deploys")
+
 files = {
     "hero.svg": hero(), "about.svg": about(), "architecture.svg": architecture(),
-    "agents.svg": agents(), "pipeline.svg": pipeline(), "security.svg": security(), "footer.svg": footer(), "impact.svg": impact(),
+    "agents.svg": agents(), "pipeline.svg": pipeline(), "security.svg": security(), "footer.svg": footer(), "stack.svg": stack(), "workspace.svg": workspace(),
 }
-heads = [("01", "Profile", "neofetch"), ("02", "Featured Work", "projects/"), ("03", "What I Build", "architecture"),
+heads = [("01", "Profile", "neofetch"), ("02", "Engineering Workspace", "vscode · live"), ("03", "What I Build", "architecture"),
          ("04", "Agentic AI", "orchestrator.py"), ("05", "Tech Stack", "package.json"), ("06", "DevOps & Delivery", "ci-cd.yml"),
          ("07", "Security", "SECURITY.md"), ("08", "GitHub Analytics", "metrics"), ("09", "Contact", "connect.sh")]
 for n, t, tag in heads:
