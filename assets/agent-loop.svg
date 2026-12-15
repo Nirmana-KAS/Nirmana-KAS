@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280" role="img" aria-label="Agentic AI loop: perceive, reason, plan, act, reflect">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a11cb"/><stop offset="1" stop-color="#00d4ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1000" height="280" rx="18" fill="#0b0820"/>
+  <rect x="1" y="1" width="998" height="278" rx="18" fill="none" stroke="#6a11cb" stroke-opacity=".6" stroke-width="2"/>
+  <text x="500" y="36" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="15" fill="#00d4ff" letter-spacing="3">AGENTIC AI LOOP</text>
+  <path id="line" d="M110 120H890" stroke="url(#g)" stroke-width="3" stroke-dasharray="8 8" fill="none"><animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+  <path id="back" d="M890 150C890 245 110 245 110 150" stroke="#6a11cb" stroke-opacity=".7" stroke-width="2" stroke-dasharray="4 6" fill="none"><animate attributeName="stroke-dashoffset" from="0" to="20" dur="1.5s" repeatCount="indefinite"/></path>
+  <text x="500" y="232" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="13" fill="#9a8cff">feedback · memory · self-correction</text>
+  <g font-family="'Segoe UI',Arial,sans-serif" text-anchor="middle">
+    <g>
+      <rect x="40" y="90" width="140" height="60" rx="12" fill="#150f35" stroke="#00d4ff"><animate attributeName="stroke-opacity" values="1;.25;1" dur="5s" begin="0s" repeatCount="indefinite"/></rect>
+      <text x="110" y="116" fill="#fff" font-size="17" font-weight="700">Perceive</text><text x="110" y="136" fill="#8be9fd" font-size="12">inputs · context</text>
+    </g>
+    <g>
+      <rect x="230" y="90" width="140" height="60" rx="12" fill="#150f35" stroke="#00d4ff"><animate attributeName="stroke-opacity" values="1;.25;1" dur="5s" begin="1s" repeatCount="indefinite"/></rect>
+      <text x="300" y="116" fill="#fff" font-size="17" font-weight="700">Reason</text><text x="300" y="136" fill="#8be9fd" font-size="12">LLM · RAG</text>
+    </g>
+    <g>
+      <rect x="430" y="90" width="140" height="60" rx="12" fill="#150f35" stroke="#00d4ff"><animate attributeName="stroke-opacity" values="1;.25;1" dur="5s" begin="2s" repeatCount="indefinite"/></rect>
+      <text x="500" y="116" fill="#fff" font-size="17" font-weight="700">Plan</text><text x="500" y="136" fill="#8be9fd" font-size="12">goals · steps</text>
+    </g>
+    <g>
+      <rect x="630" y="90" width="140" height="60" rx="12" fill="#150f35" stroke="#00d4ff"><animate attributeName="stroke-opacity" values="1;.25;1" dur="5s" begin="3s" repeatCount="indefinite"/></rect>
+      <text x="700" y="116" fill="#fff" font-size="17" font-weight="700">Act</text><text x="700" y="136" fill="#8be9fd" font-size="12">tools · APIs</text>
+    </g>
+    <g>
+      <rect x="820" y="90" width="140" height="60" rx="12" fill="#150f35" stroke="#00d4ff"><animate attributeName="stroke-opacity" values="1;.25;1" dur="5s" begin="4s" repeatCount="indefinite"/></rect>
+      <text x="890" y="116" fill="#fff" font-size="17" font-weight="700">Reflect</text><text x="890" y="136" fill="#8be9fd" font-size="12">evaluate · learn</text>
+    </g>
+  </g>
+  <circle r="7" fill="#fff" filter="url(#glow)"><animateMotion dur="5s" repeatCount="indefinite" path="M110 120H890"/></circle>
+  <circle r="5" fill="#b57bff" filter="url(#glow)"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" path="M890 150C890 245 110 245 110 150"/></circle>
+</svg>

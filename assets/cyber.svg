@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="Cyber security terminal and radar">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00ff9c" stop-opacity="0"/><stop offset="1" stop-color="#00ff9c" stop-opacity=".6"/></linearGradient>
+  </defs>
+  <rect width="1000" height="320" rx="18" fill="#060a12"/>
+  <rect x="1" y="1" width="998" height="318" rx="18" fill="none" stroke="#00ff9c" stroke-opacity=".5" stroke-width="2"/>
+  <!-- terminal -->
+  <rect x="30" y="30" width="560" height="260" rx="10" fill="#0a111c" stroke="#1d3a4a"/>
+  <rect x="30" y="30" width="560" height="30" rx="10" fill="#10202e"/>
+  <circle cx="52" cy="45" r="6" fill="#ff5f56"/><circle cx="72" cy="45" r="6" fill="#ffbd2e"/><circle cx="92" cy="45" r="6" fill="#27c93f"/>
+  <text x="310" y="50" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="12" fill="#6b8ba4">shehan@secure-lab: ~</text>
+  <g font-family="Consolas,Menlo,monospace" font-size="14">
+    <text x="48" y="92" fill="#00ff9c" opacity="0"><animate attributeName="opacity" to="1" dur="0.1s" begin="0.5s" fill="freeze"/>$ nmap -sV --script vuln target.lab</text>
+    <text x="48" y="116" fill="#8be9fd" opacity="0"><animate attributeName="opacity" to="1" dur="0.1s" begin="1.5s" fill="freeze"/>[*] scanning 1000 ports ...</text>
+    <text x="48" y="140" fill="#9aa7b4" opacity="0"><animate attributeName="opacity" to="1" dur="0.1s" begin="2.5s" fill="freeze"/>22/tcp   open  ssh      OpenSSH</text>
+    <text x="48" y="164" fill="#9aa7b4" opacity="0"><animate attributeName="opacity" to="1" dur="0.1s" begin="3s" fill="freeze"/>443/tcp  open  https    nginx</text>
+    <text x="48" y="188" fill="#ffbd2e" opacity="0"><animate attributeName="opacity" to="1" dur="0.1s" begin="4s" fill="freeze"/>[!] weak TLS config → report, patch, retest</text>
+    <text x="48" y="220" fill="#00ff9c" opacity="0"><animate attributeName="opacity" to="1" dur="0.1s" begin="5.2s" fill="freeze"/>$ harden --defense-in-depth --verify</text>
+    <text x="48" y="244" fill="#27c93f" opacity="0"><animate attributeName="opacity" to="1" dur="0.1s" begin="6.2s" fill="freeze"/>[+] all checks passed ✔</text>
+    <text x="48" y="272" fill="#00ff9c">$ <tspan fill="#fff"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>█</tspan></text>
+  </g>
+  <!-- radar -->
+  <g transform="translate(790 160)">
+    <circle r="120" fill="#07131a" stroke="#00ff9c" stroke-opacity=".45"/>
+    <circle r="80" fill="none" stroke="#00ff9c" stroke-opacity=".3"/>
+    <circle r="40" fill="none" stroke="#00ff9c" stroke-opacity=".3"/>
+    <path d="M-120 0H120M0 -120V120" stroke="#00ff9c" stroke-opacity=".25"/>
+    <g><path d="M0 0L120 0A120 120 0 0 0 103.9 -60Z" fill="url(#sweep)"/><line x1="0" y1="0" x2="120" y2="0" stroke="#00ff9c" stroke-width="2" filter="url(#glow)"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/></g>
+    <g fill="#ff4d6d" filter="url(#glow)">
+      <circle cx="55" cy="-40" r="4"><animate attributeName="opacity" values="0;1;0" dur="4s" begin="0.4s" repeatCount="indefinite"/></circle>
+      <circle cx="-70" cy="30" r="4"><animate attributeName="opacity" values="0;1;0" dur="4s" begin="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="20" cy="75" r="4"><animate attributeName="opacity" values="0;1;0" dur="4s" begin="3.2s" repeatCount="indefinite"/></circle>
+    </g>
+    <text y="148" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="13" fill="#00ff9c" letter-spacing="3">THREAT RADAR</text>
+  </g>
+</svg>

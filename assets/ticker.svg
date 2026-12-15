@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 56" width="1000" height="56" role="img" aria-label="Skills ticker">
+  <rect width="1000" height="56" rx="12" fill="#0b0820"/>
+  <rect x="1" y="1" width="998" height="54" rx="12" fill="none" stroke="#6a11cb" stroke-opacity=".6" stroke-width="2"/>
+  <defs><clipPath id="c"><rect x="8" y="0" width="984" height="56"/></clipPath>
+  <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b57bff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+  <g clip-path="url(#c)">
+    <g font-family="Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="url(#t)">
+      <text y="35">FULL STACK ◆ AGENTIC AI ◆ MACHINE LEARNING ◆ ERP / ODOO ◆ CYBER SECURITY ◆ MOBILE ◆ APIs ◆ FULL STACK ◆ AGENTIC AI ◆ MACHINE LEARNING ◆ ERP / ODOO ◆ CYBER SECURITY ◆ MOBILE ◆ APIs ◆
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-1000 0" dur="22s" repeatCount="indefinite"/></text>
+    </g>
+  </g>
+</svg>
