@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="96" viewBox="0 0 1000 96" role="img" aria-label="Footer">
+<style>
+.m{font-family:'JetBrains Mono','Cascadia Code','SF Mono',Consolas,'Liberation Mono',Menlo,monospace} .s{font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+.t{fill:#e6edf3} .mu{fill:#8b949e} .di{fill:#484f58}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.blink{animation:blink 1.1s steps(1) infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.type2{clip-path:inset(0 100% 0 0);animation:typ2 .9s steps(4) .4s forwards}@keyframes typ2{to{clip-path:inset(0 0 0 0)}}</style>
+<defs>
+<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#21262d"/></pattern>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect x="0" y="9.5" width="1000" height="1" fill="url(#brand)" stroke-opacity=".6"/>
+<text x="0" y="44" class="m" font-size="14"><tspan fill="#3fb950">❯</tspan> <tspan fill="#22d3ee">~</tspan></text><text x="34" y="44" class="m t type2" font-size="14">exit</text>
+<g style="animation:fadeIn .4s 1.5s both"><text x="0" y="70" class="m mu" font-size="12.5">connection to <tspan fill="#e6edf3">shehan@nirmana-kas</tspan> closed. thanks for stopping by.</text></g>
+<text x="1000" y="44" text-anchor="end" class="s t" font-size="14" font-weight="700">Secure <tspan fill="#484f58">·</tspan> Intelligent <tspan fill="#484f58">·</tspan> Scalable</text>
+<text x="1000" y="70" text-anchor="end" class="m di" font-size="12">© 2026 Shehan Nirmana</text>
+</svg>
