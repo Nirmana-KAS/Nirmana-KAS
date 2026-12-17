@@ -822,16 +822,22 @@ def workspace():
              f'<text x="{W-16}" y="{sy+18}" text-anchor="end" class="m mu" font-size="12" xml:space="preserve">Ln 16, Col 58   UTF-8   Python 3.12 (.venv)</text>')
     return svg(W, H, "\n".join(b), "".join(css), "IDE workspace: monorepo explorer, agent runtime code being written, and a terminal running tests and deploys")
 
-files = {
-    "hero.svg": hero(), "about.svg": about(), "architecture.svg": architecture(),
-    "agents.svg": agents(), "pipeline.svg": pipeline(), "security.svg": security(), "footer.svg": footer(), "stack.svg": stack(), "workspace.svg": workspace(),
-}
-heads = [("01", "Profile", "neofetch"), ("02", "Engineering Workspace", "vscode · live"), ("03", "What I Build", "architecture"),
-         ("04", "Agentic AI", "orchestrator.py"), ("05", "Tech Stack", "package.json"), ("06", "DevOps & Delivery", "ci-cd.yml"),
-         ("07", "Security", "SECURITY.md"), ("08", "GitHub Analytics", "metrics"), ("09", "Contact", "connect.sh")]
-for n, t, tag in heads:
-    files[f"h{n}.svg"] = header(n, t, tag)
-for name, content in files.items():
-    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
-        f.write(content)
-print("wrote", len(files), "files")
+
+def main():
+    files = {
+        "hero.svg": hero(), "about.svg": about(), "architecture.svg": architecture(),
+        "agents.svg": agents(), "pipeline.svg": pipeline(), "security.svg": security(), "footer.svg": footer(), "stack.svg": stack(), "workspace.svg": workspace(),
+    }
+    heads = [("01", "Profile", "neofetch"), ("02", "Engineering Workspace", "vscode · live"), ("03", "What I Build", "architecture"),
+             ("04", "Agentic AI", "orchestrator.py"), ("05", "Tech Stack", "package.json"), ("06", "DevOps & Delivery", "ci-cd.yml"),
+             ("07", "Security", "SECURITY.md"), ("08", "GitHub Analytics", "metrics"), ("09", "Contact", "connect.sh")]
+    for n, t, tag in heads:
+        files[f"h{n}.svg"] = header(n, t, tag)
+    for name, content in files.items():
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+            f.write(content)
+    print("wrote", len(files), "files")
+
+
+if __name__ == "__main__":
+    main()
