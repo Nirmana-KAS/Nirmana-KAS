@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="100%" alt="Shehan Nirmana — Software Engineer: Full Stack, AI/ML, Agentic AI, ERP, DevSecOps" src="./assets/hero.svg?v=5" />
+  <img width="100%" alt="Shehan Nirmana — Software Engineer: Full Stack, AI/ML, Agentic AI, ERP, DevSecOps" src="./assets/hero.svg?v=6" />
 </p>
 
 <p align="center">
@@ -12,74 +12,72 @@
 
 <br/>
 
-<img width="100%" alt="01 Profile" src="./assets/h01.svg?v=5" />
+<img width="100%" alt="01 Profile" src="./assets/h01.svg?v=6" />
 
 <p align="center">
-  <img width="100%" alt="neofetch-style profile" src="./assets/about.svg?v=5" />
+  <img width="100%" alt="neofetch-style profile" src="./assets/about.svg?v=6" />
 </p>
 
 <br/>
 
-<img width="100%" alt="02 Engineering Workspace" src="./assets/h02.svg?v=5" />
+<img width="100%" alt="02 Engineering Workspace" src="./assets/h02.svg?v=6" />
 
 <p align="center">
-  <img width="100%" alt="IDE workspace: monorepo, agent runtime code and terminal running tests and deploys" src="./assets/workspace.svg?v=5" />
+  <img width="100%" alt="IDE workspace: monorepo, agent runtime code and terminal running tests and deploys" src="./assets/workspace.svg?v=6" />
 </p>
 
 <p align="center"><sub>Monorepo-first: typed services, tests on every change, containers and one-command deploys.</sub></p>
 
 <br/>
 
-<img width="100%" alt="03 What I Build" src="./assets/h03.svg?v=5" />
+<img width="100%" alt="03 What I Build" src="./assets/h03.svg?v=6" />
 
 <p align="center">
-  <img width="100%" alt="System architecture I design and build end to end" src="./assets/architecture.svg?v=5" />
+  <img width="100%" alt="System architecture I design and build end to end" src="./assets/architecture.svg?v=6" />
 </p>
 
 <p align="center"><sub>The shape of what I ship: Next.js and Flutter clients, a secured API edge, FastAPI · ASP.NET · Odoo · ML services, Postgres/Mongo/SQL Server data and Vercel/Docker delivery.</sub></p>
 
 <br/>
 
-<img width="100%" alt="04 Agentic AI" src="./assets/h04.svg?v=5" />
+<img width="100%" alt="04 Agentic AI" src="./assets/h04.svg?v=6" />
 
 <p align="center">
-  <img width="100%" alt="Agentic AI orchestrator and live trace" src="./assets/agents.svg?v=5" />
+  <img width="100%" alt="Agentic AI orchestrator and live trace" src="./assets/agents.svg?v=6" />
 </p>
 
 <p align="center"><sub>Goal-driven LLM agents that plan, retrieve, call tools, execute code and verify their own output before acting.</sub></p>
 
 <br/>
 
-<img width="100%" alt="05 Tech Stack" src="./assets/h05.svg?v=5" />
+<img width="100%" alt="05 Tech Stack" src="./assets/h05.svg?v=6" />
 
 <p align="center">
-  <img width="100%" alt="Tech stack: Python, TypeScript, JavaScript, Dart, C#, Java, PHP, SQL, C++, C, Next.js, React, Flutter, FastAPI, ASP.NET, Supabase, MongoDB, TensorFlow, Odoo 19, Docker, Vercel and more" src="./assets/stack.svg?v=5" />
+  <img width="100%" alt="Tech stack: Python, TypeScript, JavaScript, Dart, C#, Java, PHP, SQL, C++, C, Next.js, React, Flutter, FastAPI, ASP.NET, Supabase, MongoDB, TensorFlow, Odoo 19, Docker, Vercel and more" src="./assets/stack.svg?v=6" />
 </p>
 
 <br/>
 
-<img width="100%" alt="06 DevOps and Delivery" src="./assets/h06.svg?v=5" />
+<img width="100%" alt="06 DevOps and Delivery" src="./assets/h06.svg?v=6" />
 
 <p align="center">
-  <img width="100%" alt="CI/CD pipeline" src="./assets/pipeline.svg?v=5" />
+  <img width="100%" alt="CI/CD pipeline" src="./assets/pipeline.svg?v=6" />
 </p>
 
 <br/>
 
-<img width="100%" alt="07 Security" src="./assets/h07.svg?v=5" />
+<img width="100%" alt="07 Security" src="./assets/h07.svg?v=6" />
 
 <p align="center">
-  <img width="100%" alt="Security operations panel" src="./assets/security.svg?v=5" />
+  <img width="100%" alt="Security operations panel" src="./assets/security.svg?v=6" />
 </p>
 
 <br/>
 
-<img width="100%" alt="08 GitHub Analytics" src="./assets/h08.svg?v=5" />
+<img width="100%" alt="08 GitHub Analytics" src="./assets/h08.svg?v=6" />
 
 <p align="center">
-  <img height="165" alt="Capability map: Full Stack, AI/ML, Agentic AI, ERP, Security, DevOps" src="./assets/radar.svg?v=5" />
-  <img height="165" alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Nirmana-KAS&layout=compact&langs_count=10&hide_border=false&border_radius=12&bg_color=0d1117&border_color=30363d&title_color=22d3ee&text_color=c9d1d9" />
-  <img height="165" alt="Engineering core: problem solving, ownership, ship speed, fast learner" src="./assets/core.svg?v=5" />
+  <img width="100%" alt="Languages I build with, as a percentage of my code" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Nirmana-KAS&layout=compact&langs_count=20&card_width=830&size_weight=0.5&count_weight=0.5&custom_title=Languages%20I%20Build%20With&border_radius=12&hide_border=false&bg_color=0d1117&border_color=30363d&title_color=22d3ee&text_color=c9d1d9" />
 </p>
 
 <p align="center">
@@ -89,15 +87,15 @@
 <!-- Contribution snake: generated by .github/workflows/snake.yml (keep this workflow) -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nirmana-KAS/Nirmana-KAS/output/github-contribution-grid-snake-dark.svg?v=5" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Nirmana-KAS/Nirmana-KAS/output/github-contribution-grid-snake.svg?v=5" />
-    <img width="100%" alt="Snake eating the contribution graph" src="https://raw.githubusercontent.com/Nirmana-KAS/Nirmana-KAS/output/github-contribution-grid-snake-dark.svg?v=5" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Nirmana-KAS/Nirmana-KAS/output/github-contribution-grid-snake-dark.svg?v=6" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Nirmana-KAS/Nirmana-KAS/output/github-contribution-grid-snake.svg?v=6" />
+    <img width="100%" alt="Snake eating the contribution graph" src="https://raw.githubusercontent.com/Nirmana-KAS/Nirmana-KAS/output/github-contribution-grid-snake-dark.svg?v=6" />
   </picture>
 </p>
 
 <br/>
 
-<img width="100%" alt="09 Contact" src="./assets/h09.svg?v=5" />
+<img width="100%" alt="09 Contact" src="./assets/h09.svg?v=6" />
 
 <p align="center">
   Building something in <b>full stack</b>, <b>AI agents</b>, <b>ERP</b> or <b>security</b>? Let's talk.
@@ -113,4 +111,4 @@
 
 <br/>
 
-<img width="100%" alt="Footer" src="./assets/footer.svg?v=5" />
+<img width="100%" alt="Footer" src="./assets/footer.svg?v=6" />
